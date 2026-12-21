@@ -1,0 +1,178 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+ <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <Grid x:Name="topBar" Margin="28,22,28,20">
+  <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+   <Border Background="#006D68" Width="46" Height="46" CornerRadius="12">
+    <Path Stroke="White" StrokeThickness="2.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 1 7 L 9 7 L 14 2 L 23 2 M 18 7 L 23 2 L 18 -3 M 1 14 L 10 14 L 15 19 L 23 19 M 18 14 L 23 19 L 18 24" />
+   </Border>
+   <StackPanel VerticalAlignment="Center"><TextBlock FontSize="25" FontWeight="SemiBold" Text="@DSCPRules"/><TextBlock Text="Windows QoS  ·  XKeen" Opacity=".7" FontSize="13"/></StackPanel>
+  </StackPanel>
+  <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" VerticalAlignment="Center">
+   <Button x:Name="language" Height="36" MinWidth="76" ToolTipService.ToolTip="@SwitchLanguage" AutomationProperties.Name="@SwitchLanguage">
+    <StackPanel Orientation="Horizontal" Spacing="7"><FontIcon Glyph="&#xE774;" FontSize="16"/><TextBlock Text="@OtherLanguage"/></StackPanel>
+   </Button>
+   <Button x:Name="import" Content="@Import" Height="36" ToolTipService.ToolTip="@OpenARuleFromJSON"/>
+   <Button x:Name="export" Content="@Export" Height="36" ToolTipService.ToolTip="@SaveAllRulesToJSON"/>
+   <Button x:Name="refresh" Height="36" Width="40" ToolTipService.ToolTip="@ReloadRulesFromWindows" AutomationProperties.Name="@Refresh"><FontIcon FontSize="16" Glyph="&#xE72C;"/></Button>
+   <Button x:Name="add" Height="36" Background="#006D68" Foreground="White" Padding="16,0" CornerRadius="7"><StackPanel Orientation="Horizontal" Spacing="9"><FontIcon FontSize="15" Glyph="&#xE710;"/><TextBlock Text="@NewRule" FontWeight="SemiBold"/></StackPanel></Button>
+  </StackPanel>
+ </Grid>
+ <ScrollViewer x:Name="workspace" Grid.Row="1" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+ <Grid Margin="28,0,28,16" ColumnSpacing="18" MinWidth="810" MinHeight="504">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="4*" MinWidth="310"/><ColumnDefinition Width="6*" MinWidth="466"/></Grid.ColumnDefinitions>
+  <Grid RowSpacing="13">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+   <Grid><TextBlock Text="@MyRules" FontSize="18" FontWeight="SemiBold"/><TextBlock x:Name="counter" Opacity=".72" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+   <TextBox Grid.Row="1" x:Name="search" PlaceholderText="@SearchHint" Height="36" CornerRadius="7" AutomationProperties.Name="@SearchRules"/>
+   <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+    <StackPanel x:Name="rows" Spacing="8" Margin="0,0,3,0"/>
+   </ScrollViewer>
+  </Grid>
+  <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="12" Padding="23,18,23,18">
+   <Grid RowSpacing="14">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid><TextBlock x:Name="heading" Text="@RuleSettings" FontWeight="SemiBold" FontSize="19" VerticalAlignment="Center"/><StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+     <Button x:Name="toggle" ToolTipService.ToolTip="@PauseOrResumeThisRule"><TextBlock x:Name="toggleText" Text="@Pause"/></Button>
+     <Button x:Name="copy" ToolTipService.ToolTip="@DuplicateHint"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon FontSize="14" Glyph="&#xE8C8;"/><TextBlock Text="@Duplicate"/></StackPanel></Button></StackPanel></Grid>
+    <TextBox x:Name="name" Grid.Row="1" Header="@Name" PlaceholderText="@ForExampleSteamDirectHTTPS" MaxLength="120"/>
+    <Grid Grid.Row="2" ColumnSpacing="8">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBox x:Name="exe" Header="@Application" PlaceholderText="steam.exe" MaxLength="255"/>
+     <Button Grid.Column="1" x:Name="browse" VerticalAlignment="Bottom" Height="32" Width="40" ToolTipService.ToolTip="@ChooseAnExeFile" AutomationProperties.Name="@ChooseFile"><FontIcon FontSize="16" Glyph="&#xE8B7;"/></Button>
+     <Button Grid.Column="2" x:Name="process" VerticalAlignment="Bottom" Height="32" Content="@RunningApps"/>
+    </Grid>
+    <Grid Grid.Row="3" ColumnSpacing="14">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+     <ComboBox x:Name="proto" Header="@Protocol" HorizontalAlignment="Stretch"><ComboBoxItem Content="TCP"/><ComboBoxItem Content="UDP"/><ComboBoxItem Content="TCP + UDP"/></ComboBox>
+     <TextBox Grid.Column="1" x:Name="port" Header="@DestinationPort" ToolTipService.ToolTip="@PortHint" PlaceholderText="@PortExample" MaxLength="16"/>
+    </Grid>
+    <Grid Grid.Row="4" ColumnSpacing="12">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="84"/></Grid.ColumnDefinitions>
+     <ComboBox x:Name="route" Header="@XKeenRoute" HorizontalAlignment="Stretch">
+      <ComboBoxItem Content="@DIRECTBypassXKeen"/>
+      <ComboBoxItem Content="@PROXYViaXKeen"/>
+      <ComboBoxItem Content="@FORCEViaForceProxy"/>
+      <ComboBoxItem Content="@CustomDSCP"/>
+     </ComboBox>
+     <TextBox Grid.Column="1" x:Name="mark" Header="DSCP" MaxLength="2" HorizontalContentAlignment="Center"/>
+    </Grid>
+    <StackPanel Grid.Row="5" Spacing="6">
+     <TextBlock x:Name="hint" Opacity=".78" FontSize="13" TextWrapping="Wrap"/>
+     <Button x:Name="liveOpen" HorizontalAlignment="Left" CornerRadius="6" Padding="12,6" Margin="0,4,0,0" ToolTipService.ToolTip="@CheckHint"><StackPanel Orientation="Horizontal" Spacing="9">
+      <Path Stroke="{ThemeResource TextFillColorPrimaryBrush}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Data="M 0 7 L 4 7 L 6 1 L 10 13 L 13 7 L 17 7"/>
+      <TextBlock Text="@CheckDSCP" FontWeight="SemiBold"/></StackPanel></Button>
+     <TextBlock x:Name="error" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
+    </StackPanel>
+    <Grid Grid.Row="6">
+     <Button x:Name="delete" ToolTipService.ToolTip="@DeleteRule" Height="36" Padding="12,0"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon FontSize="15" Glyph="&#xE74D;"/><TextBlock Text="@Delete"/></StackPanel></Button>
+     <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Spacing="8">
+      <Button x:Name="reset" Content="@Revert" Height="36"/>
+      <Button x:Name="save" Background="#006D68" Foreground="White" CornerRadius="7" Height="36" Padding="16,0"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon FontSize="15" Glyph="&#xE74E;"/><TextBlock Text="@Save" FontWeight="SemiBold"/></StackPanel></Button>
+     </StackPanel>
+    </Grid>
+   </Grid>
+  </Border>
+ </Grid>
+ </ScrollViewer>
+ <Grid Grid.Row="2" Padding="28,8,28,8" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <TextBlock x:Name="status" VerticalAlignment="Center" TextWrapping="Wrap" Opacity=".76" FontSize="13" Margin="0,0,20,0"/>
+  <Button Grid.Column="1" x:Name="qosSettings" HorizontalAlignment="Right" Padding="11,6" CornerRadius="7" ToolTipService.ToolTip="@WindowsDSCPMarkingSettings">
+   <StackPanel Orientation="Horizontal" Spacing="9"><Border x:Name="qosOk" Width="9" Height="9" Background="#13A98C" CornerRadius="5" VerticalAlignment="Center"/><Border x:Name="qosWarn" Width="9" Height="9" Background="#EE9F25" CornerRadius="5" VerticalAlignment="Center" Visibility="Collapsed"/><TextBlock x:Name="nla" FontSize="13"/><FontIcon FontSize="11" Glyph="&#xE76C;"/></StackPanel>
+  </Button>
+ </Grid>
+ <Grid Grid.RowSpan="3" x:Name="picker" Background="#66000000" Visibility="Collapsed">
+  <Border Width="450" MaxHeight="500" Margin="20" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" CornerRadius="12" Padding="20">
+   <Grid RowSpacing="12"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+   <TextBlock x:Name="pickTitle" Text="@ChooseAProcess" FontSize="20" FontWeight="SemiBold"/><Button x:Name="closePicker" HorizontalAlignment="Right" AutomationProperties.Name="@Close"><FontIcon Glyph="&#xE711;" FontSize="12"/></Button>
+   <TextBox Grid.Row="1" x:Name="filter" PlaceholderText="@Search"/>
+   <ScrollViewer Grid.Row="2"><StackPanel x:Name="processes" Spacing="3"/></ScrollViewer></Grid>
+  </Border>
+ </Grid>
+ <Grid x:Name="qosPanel" Grid.RowSpan="3" Background="#78000000" Visibility="Collapsed">
+  <Border MaxWidth="516" Margin="18" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="15" Padding="24">
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="15">
+     <Grid>
+      <StackPanel Orientation="Horizontal" Spacing="12">
+       <Border Background="#006D68" CornerRadius="9" Width="38" Height="38"><FontIcon Glyph="&#xE968;" FontSize="19" Foreground="White"/></Border>
+       <TextBlock Text="@DSCPMarking" VerticalAlignment="Center" FontSize="21" FontWeight="SemiBold"/>
+      </StackPanel>
+      <Button x:Name="qosClose" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTipService.ToolTip="@CloseWithoutRestarting" AutomationProperties.Name="@Close"><FontIcon Glyph="&#xE711;" FontSize="13"/></Button>
+     </Grid>
+     <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" CornerRadius="8" Padding="16,14">
+      <StackPanel Spacing="5">
+       <TextBlock x:Name="qosHeading" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="16"/>
+       <TextBlock x:Name="qosValue" TextWrapping="Wrap" FontSize="13" Opacity=".8"/>
+      </StackPanel>
+     </Border>
+     <TextBlock x:Name="qosHelp" TextWrapping="Wrap" LineHeight="21"/>
+     <TextBlock x:Name="qosNote" Opacity=".76" FontSize="13" TextWrapping="Wrap"/>
+     <CheckBox x:Name="qosCheck" Content="@ReopenAtSignIn" IsChecked="False" Visibility="Collapsed"/>
+     <TextBlock x:Name="qosError" Visibility="Collapsed" Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button x:Name="qosLater" Height="36" Padding="16,0"><TextBlock x:Name="qosCancelText" Text="@Close"/></Button>
+      <Button x:Name="qosApply" Height="36" Background="#006D68" Foreground="White" Padding="16,0" CornerRadius="7"><TextBlock x:Name="qosAction" FontWeight="SemiBold"/></Button>
+     </StackPanel>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+ </Grid>
+ <Grid x:Name="livePanel" Grid.RowSpan="3" Background="#80000000" Visibility="Collapsed">
+  <Border Width="584" Margin="16" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="15" Padding="24,21">
+   <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="15">
+     <Grid>
+      <StackPanel Orientation="Horizontal" Spacing="12">
+       <Border Background="#006D68" CornerRadius="10" Width="42" Height="42">
+        <Path Stroke="White" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" Data="M 0 10 L 5 10 L 9 1 L 14 19 L 18 10 L 24 10"/>
+       </Border>
+       <StackPanel><TextBlock Text="@DSCPMonitor" FontSize="21" FontWeight="SemiBold"/><TextBlock x:Name="liveTarget" Opacity=".78" FontSize="13" MaxWidth="406" TextTrimming="CharacterEllipsis"/></StackPanel>
+      </StackPanel>
+      <Button x:Name="liveClose" HorizontalAlignment="Right" VerticalAlignment="Center" ToolTipService.ToolTip="@StopAndClose" AutomationProperties.Name="@CloseMonitor"><FontIcon Glyph="&#xE711;" FontSize="13"/></Button>
+     </Grid>
+     <Grid ColumnSpacing="12">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <ComboBox x:Name="liveNic" HorizontalAlignment="Stretch" Header="@NetworkAdapter" PlaceholderText="@SelectAnAdapter"/>
+      <Border Grid.Column="1" VerticalAlignment="Bottom" Padding="14,7" Background="#006D68" CornerRadius="6"><TextBlock x:Name="liveExpected" Foreground="White" FontWeight="SemiBold" FontSize="13"/></Border>
+     </Grid>
+     <Border Padding="16,14" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10">
+      <StackPanel Spacing="9">
+       <Grid>
+        <StackPanel Orientation="Horizontal" Spacing="9">
+         <Border x:Name="liveGood" Width="10" Height="10" VerticalAlignment="Center" Background="#18AF92" CornerRadius="5" Visibility="Collapsed"/>
+         <Border x:Name="liveBad" Width="10" Height="10" VerticalAlignment="Center" Background="#EF8D46" CornerRadius="5" Visibility="Collapsed"/>
+         <Border x:Name="liveWait" Width="10" Height="10" VerticalAlignment="Center" Background="#8698A9" CornerRadius="5"/>
+         <TextBlock x:Name="liveVerdict" FontSize="17" FontWeight="SemiBold" Text="@WaitingForPackets"/>
+        </StackPanel>
+        <TextBlock x:Name="liveRate" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center" Opacity=".76"/>
+       </Grid>
+       <Grid Margin="0,4,0,0">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <StackPanel><TextBlock Text="@Packets" FontSize="13" Opacity=".78"/><TextBlock FontSize="23" FontWeight="SemiBold" x:Name="liveTotal" Text="0"/></StackPanel>
+        <StackPanel Grid.Column="1"><TextBlock Text="@Matched" FontSize="13" Opacity=".78"/><TextBlock FontSize="23" FontWeight="SemiBold" x:Name="liveMatch" Text="0"/></StackPanel>
+        <StackPanel Grid.Column="2"><TextBlock Text="@Mismatched" FontSize="13" Opacity=".78"/><TextBlock FontSize="23" FontWeight="SemiBold" x:Name="liveMiss" Text="0"/></StackPanel>
+       </Grid>
+       <TextBlock x:Name="liveBreakdown" Opacity=".78" FontSize="13" TextWrapping="Wrap"/>
+      </StackPanel>
+     </Border>
+     <StackPanel Spacing="8">
+      <TextBlock Text="@OutgoingDSCPValues" FontWeight="SemiBold"/>
+      <ScrollViewer MaxHeight="115" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="liveBars" Spacing="7"/></ScrollViewer>
+     </StackPanel>
+     <StackPanel Spacing="6">
+      <TextBlock x:Name="liveNote" TextWrapping="Wrap" FontSize="13" Opacity=".82" MinHeight="34"/>
+      <TextBlock x:Name="liveError" TextWrapping="Wrap" FontSize="13" Foreground="{ThemeResource SystemFillColorCriticalBrush}" Visibility="Collapsed"/>
+     </StackPanel>
+     <Grid>
+      <TextBlock x:Name="liveTime" VerticalAlignment="Center" FontSize="13" Opacity=".72" Text="@HeadersOnlyNoRecording"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="9">
+       <Button x:Name="liveReset" Content="@Reset" Height="36"/>
+       <Button x:Name="liveToggle" Background="#006D68" Foreground="White" Height="36" Padding="18,0" CornerRadius="7"><TextBlock x:Name="liveToggleText" Text="@Stop" FontWeight="SemiBold"/></Button>
+      </StackPanel>
+     </Grid>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+ </Grid>
+</Grid>

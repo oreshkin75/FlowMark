@@ -1,0 +1,25 @@
+1 ICON "FlowMark.ico"
+1 24 "FlowMark.manifest"
+1 VERSIONINFO
+FILEVERSION 0,4,0,0
+PRODUCTVERSION 0,4,0,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "FlowMark - Windows DSCP Policy Manager\0"
+   VALUE "FileVersion", "0.4.0\0"
+   VALUE "InternalName", "FlowMark.exe\0"
+   VALUE "OriginalFilename", "FlowMark.exe\0"
+   VALUE "ProductName", "FlowMark\0"
+   VALUE "ProductVersion", "0.4.0\0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
