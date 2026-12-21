@@ -1,0 +1,6 @@
+/target/
+/smoke.log
+*.exe
+*.pdb
+*.ilk
+.vs/
